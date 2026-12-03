@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechFest 2026 | Event Registration</title>
+  <style>
+    /* Step 5: Global Color, Text, and Effect Styles */
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-dark: #0f172a;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --radius: 12px;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Step 6: Smooth navigation between linked frames */
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Step 2: Column Grid Container for Consistent Alignment */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Step 1 & 4: Navigation Frame (Auto Layout / Flexbox) */
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Step 1: Hero Frame */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-dark) 0%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 90px 0;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.3);
+      border: 1px solid #818cf8;
+      color: #c7d2fe;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    /* Step 3: Buttons & Icons */
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Step 1 & 2: Event Highlights Grid Frame */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Step 1 & 4: Registration Form Frame */
+    .form-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    .btn-block {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    /* Confirmation Toast / Modal Box */
+    .success-banner {
+      display: none;
+      margin-top: 20px;
+      padding: 16px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 8px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: #94a3b8;
+      text-align: center;
+      padding: 32px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frame 1: Header & Navigation -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">⚡ EventFlow</a>
+      <ul class="nav-links">
+        <li><a href="#details">Event Details</a></li>
+        <li><a href="#schedule">Tracks</a></li>
+        <li><a href="#register">Register Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Frame 2: Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <span class="badge">📅 December 15, 2026 • Main Auditorium</span>
+      <h1>Annual UI/UX & Web Design Summit</h1>
+      <p>Join designers, developers, and creators for hands-on workshops in Figma prototyping, responsive web architecture, and modern frontend deployment.</p>
+      <a href="#register" class="btn">Reserve Your Spot</a>
+    </div>
+  </section>
+
+  <!-- Frame 3: Event Highlights (Column Grid) -->
+  <section id="details" class="section">
+    <div class="container">
+      <h2 class="section-title">Why Attend?</h2>
+      <p class="section-subtitle">Everything you need to take your designs from wireframe to live web app.</p>
+      
+      <div class="grid-3" id="schedule">
+        <div class="card">
+          <span class="card-icon">🎨</span>
+          <h3>Figma Auto Layout</h3>
+          <p>Master frames, column grids, and global design tokens to build scalable component libraries.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🔗</span>
+          <h3>Interactive Prototyping</h3>
+          <p>Connect frames with smart animations and user flows before writing a single line of code.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🚀</span>
+          <h3>Design-to-Code</h3>
+          <p>Learn modern workflows to translate visual frames cleanly into responsive HTML, CSS, and JS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frame 4: Registration Form -->
+  <section id="register" class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="form-wrapper">
+        <h2 class="section-title" style="margin-bottom: 8px;">Event Registration</h2>
+        <p class="section-subtitle" style="margin-bottom: 28px;">Fill out your details below to receive your digital pass.</p>
+
+        <form id="registrationForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" class="form-control" placeholder="e.g., Priya Sharma" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" class="form-control" placeholder="priya@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" class="form-control" placeholder="+91 98765 43210" required>
+            </div>
+            <div class="form-group">
+              <label for="ticketType">Pass Category *</label>
+              <select id="ticketType" class="form-control" required>
+                <option value="Student Pass">Student Pass (Free)</option>
+                <option value="Standard Pass">Standard Pass</option>
+                <option value="VIP Workshop Pass">VIP Workshop Pass</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="organization">College / Organization</label>
+            <input type="text" id="organization" class="form-control" placeholder="Enter your institution or company">
+          </div>
+
+          <button type="submit" class="btn btn-block">Complete Registration</button>
+        </form>
+
+        <div id="successMessage" class="success-banner"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frame 5: Footer -->
+  <footer>
+    <div class="container">
+      <p>© 2026 EventFlow Registration Portal. Built for Ex08 Web Application.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive Form Handling -->
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('fullName').value.trim();
+      const ticket = document.getElementById('ticketType').value;
+      const email = document.getElementById('email').value.trim();
+      const regId = 'EVT-' + Math.floor(100000 + Math.random() * 900000);
+
+      const banner = document.getElementById('successMessage');
+      banner.style.display = 'block';
+      banner.innerHTML = `✅ Thank you, <strong>${name}</strong>! Your <strong>${ticket}</strong> is confirmed.<br>Registration ID: <strong>${regId}</strong> (sent to ${email})`;
+
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
